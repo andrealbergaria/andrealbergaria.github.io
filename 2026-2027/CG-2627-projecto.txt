@@ -1,0 +1,291 @@
+Agora, no main.py, cria uma referência ao pai atual do candeeiro:
+
+
+
+
+Projecto de Computação Gráﬁca
+2026/2027
+André Falcão 2026/2027
+
+Escritório Virtual Interactivo — OpenGL
+• Data de entrega: 13 de Dezembro de 2026 às 23:59 - Discussões individuais com os
+alunos entre 15 e 17 de Dezembro
+• Modalidade: Individual ou grupos de 2 alunos da mesma TP (excepcionalmente
+permitem-se 3 alunos - mas desaconselhado)
+É permitida e recomendada a utilização de ferramentas de Inteligência Artiﬁcial
+
+1. Objectivo
+O objectivo do projecto é desenvolver uma aplicação gráﬁca interactiva, em Python e
+OpenGL, que represente um escritório composto por duas divisões, contendo mobiliário,
+objectos decorativos, fontes de iluminação e objectos articulados.
+O elemento central da cena será uma cadeira de escritório articulada, construída
+integralmente a partir de primitivas geométricas, cujos componentes devem poder ser
+manipulados independentemente através de transformações hierárquicas.
+A cena deverá também incluir um candeeiro articulado, que poderá ser colocado sobre a
+cadeira, passando a acompanhar os seus movimentos.
+O projecto pretende demonstrar conhecimentos de modelação geométrica, transformações,
+organização hierárquica de cenas (grafo de cena), materiais, iluminação, navegação e
+interacção.
+A linguagem preferencial para o desenvolvimento é o Python usando como Biblioteca gráﬁca
+o OpenGL 2.1 (pipeline ﬁxo) ou OpenGL ≥ 3.3 (pipeline programável).
+Os alunos podem recorrer a ferramentas de Inteligência Artiﬁcial para apoiar o
+desenvolvimento. Contudo, deverão compreender a estrutura e o funcionamento do código
+produzido, sendo essa compreensão o elemento fundamental da avaliação.
+
+2. Requisitos obrigatórios
+2.1. Ambiente e organização da cena
+A aplicação deverá representar um escritório composto por duas divisões contíguas,
+separadas por uma parede com uma porta.
+A cena deverá incluir:
+• Chão, paredes e tecto das duas divisões.
+• Uma porta que possa ser aberta e fechada interactivamente, rodando em torno de um
+
+eixo vertical correspondente às suas dobradiças.
+• Uma secretária, armários, um computador e outros elementos de mobiliário.
+• Pelo menos duas fontes luminosas no tecto da divisão principal.
+• Pelo menos uma fonte luminosa na segunda divisão.
+• Um candeeiro articulado sobre a secretária.
+As paredes, o chão, o tecto e a porta deverão ser construídos a partir de primitivas
+geométricas.
+Os restantes elementos de mobiliário e decoração, excepto a cadeira e o candeeiro, poderão
+ser importados de ﬁcheiros externos, nomeadamente no formato OBJ (ou outros).
+A colocação dos objectos na cena deverá ser realizada através de transformações
+geométricas, permitindo deﬁnir independentemente a sua posição, orientação e escala.
+
+2.2. Cadeira de escritório
+A cadeira constitui o principal elemento do projecto e deverá ser inteiramente construída a
+partir de primitivas geométricas, sem recurso a modelos externos. NOTA: Consideram-se
+primitivas geométricas os cubos, paralelepípedos, cilindros, cones, esferas e outras formas
+simples, construídas ou geradas programaticamente (e.g. GLUT).
+Deverá possuir, no mínimo, os seguintes componentes:
+1. Base com cinco pés, dispostos radialmente em torno de um eixo central.
+2. Uma roda na extremidade de cada pé.
+3. Veio central de suporte, com mecanismo de regulação da altura.
+4. Assento.
+5. Dois apoios para os braços, solidários com o assento.
+6. Encosto para as costas, articulado relativamente ao assento.
+7. Apoio de cabeça, ligado ao encosto, com articulação própria.
+Transformações e articulações obrigatórias
+A cadeira deverá permitir, através de comandos interactivos:
+• Deslocar a cadeira no plano horizontal da sala.
+• Rodar a cadeira em torno do seu eixo vertical.
+• Regular a altura do assento, mantendo a base e as rodas no chão.
+• Rodar o assento em torno do veio central, sem rodar a base.
+• Inclinar o encosto para a frente e para trás, em torno de um eixo horizontal localizado
+na sua articulação com o assento.
+• Rodar ou inclinar o apoio de cabeça relativamente ao encosto.
+• Deve ser ainda possível colocar a câmara em frente ao encosto de cabeça, simulando o
+ponto de vista de um humano sentado na cadeira a olhar em frente, modiﬁcando assim
+o ponto de vista de acordo com as modiﬁcações aplicadas a cada um dos componentes
+da cadeira
+As transformações deverão respeitar as dependências hierárquicas entre componentes. Por
+exemplo, ao inclinar o encosto, o apoio de cabeça deverá acompanhar essa inclinação,
+preservando a sua orientação relativa, excepto quando for manipulado independentemente.
+As cinco rodas e os cinco pés deverão reutilizar geometria comum, utilizando diferentes
+transformações para o seu posicionamento.
+
+2.3. Candeeiro articulado
+A cena deverá incluir um candeeiro de secretária articulado, semelhante ao conhecido
+candeeiro da Pixar (Luxo Jr.).
+O candeeiro deverá ser construído a partir de primitivas geométricas e incluir:
+• Uma base.
+• Dois segmentos articulados.
+• Uma cabeça orientável.
+• Uma fonte luminosa localizada na cabeça.
+O candeeiro deverá permitir a manipulação interactiva das suas articulações. A posição e a
+direcção da luz emitida deverão acompanhar os movimentos da cabeça.
+Acoplamento à cadeira
+A aplicação deverá disponibilizar um comando que permita colocar o candeeiro sobre o
+assento da cadeira. Quando colocado na cadeira, o candeeiro deverá passar a acompanhar
+automaticamente as transformações aplicadas ao assento, incluindo deslocamentos, rotações
+e variações de altura.
+As articulações do próprio candeeiro deverão continuar a funcionar normalmente. Deverá
+também ser possível retirar o candeeiro da cadeira e voltar a colocá-lo na secretária.
+Esta funcionalidade deverá ser implementada através de transformações hierárquicas,
+evitando actualizações manuais e independentes das posições de cada componente do
+candeeiro.
+
+2.4. Materiais e iluminação
+A cena deverá apresentar diferentes materiais, permitindo distinguir visualmente superfícies
+como:
+• Metal.
+• Plástico.
+• Madeira.
+• Tecido ou revestimento da cadeira.
+Os materiais deverão possuir propriedades de reﬂexão difusa e especular diferenciadas.
+Deverão existir, pelo menos, quatro fontes luminosas:
+• Duas luzes no tecto ou parede do escritório principal.
+• Uma luz amarela (spotlight) no candeeiro articulado.
+• Uma luz branca na segunda divisão.
+A luz do candeeiro deverá ser direccionalmente orientada, funcionando como um foco
+luminoso (spotlight).
+A iluminação deverá ser calculada de acordo com um modelo de iluminação suportado pelo
+pipeline escolhido.
+
+2.5. Câmara e navegação
+
+A aplicação deverá permitir ao utilizador explorar a cena utilizando uma câmara controlada
+interactivamente.
+Deverá ser possível:
+• Deslocar a câmara para a frente, para trás e lateralmente.
+• Alterar a direcção de observação.
+• Entrar e sair das duas divisões através da porta.
+• Observar a cadeira de diferentes posições e ângulos.
+A cena deverá utilizar projecção em perspectiva.
+Não é obrigatória a implementação de detecção de colisões.
+
+2.6. Interacção
+A aplicação deverá disponibilizar comandos de teclado e/ou rato para controlar os diferentes
+elementos interactivos.
+Deverá ser possível seleccionar ou identiﬁcar o objecto ou articulação a manipular e executar
+as respectivas transformações.
+Os comandos deverão permitir, no mínimo:
+• Navegação pela cena.
+• Abertura e fecho da porta.
+• Deslocação e rotação da cadeira.
+• Regulação da altura do assento.
+• Manipulação do encosto e apoio de cabeça.
+• Manipulação das articulações do candeeiro.
+• Colocação e remoção do candeeiro sobre a cadeira.
+• Colocação da câmara em frente ao encosto de cabeça
+• Activação e desactivação das diferentes fontes luminosas.
+A escolha concreta das teclas e da organização da interface ﬁca ao critério dos alunos.
+Deverá existir uma forma de consultar os comandos disponíveis durante a execução.
+
+2.7. Organização do código
+O código deverá apresentar uma organização que permita identiﬁcar claramente:
+• A deﬁnição e construção das primitivas geométricas.
+• A estrutura hierárquica da cadeira e do candeeiro.
+• As transformações dos diferentes objectos.
+• A deﬁnição dos materiais.
+• A conﬁguração das fontes luminosas.
+• A gestão da câmara.
+• O processamento dos comandos interactivos.
+• O carregamento e representação dos modelos externos.
+A mesma geometria deverá poder ser reutilizada em diferentes posições e orientações, sem
+necessidade de duplicar a respectiva deﬁnição.
+Os alunos poderão utilizar bibliotecas auxiliares para operações matriciais, carregamento de
+
+modelos e gestão de janelas e eventos.
+A implementação poderá utilizar o pipeline ﬁxo do OpenGL 2.1 ou o pipeline programável
+do OpenGL 3.3 ou superior. No segundo caso, deverão ser utilizados shaders GLSL e os
+mecanismos apropriados de armazenamento e acesso à geometria, nomeadamente VBOs e
+VAOs.
+
+3. Requisitos opcionais
+Os alunos poderão implementar funcionalidades adicionais que melhorem a qualidade visual,
+a interactividade ou a complexidade técnica da cena.
+São exemplos de funcionalidades opcionais:
+
+3.1. Melhorias visuais
+• Aplicação de texturas aos diferentes materiais.
+• Utilização de transparências para representar vidro em janelas (e colocação de um
+fundo exterior).
+• Iluminação ambiente diferenciada nas duas divisões.
+• Transições suaves de iluminação quando se alteram as fontes luminosas.
+
+3.2. Interacção e animação
+• Animação da abertura e fecho da porta.
+• Animações suaves dos movimentos da cadeira e do candeeiro.
+• Rotação das rodas quando a cadeira se desloca.
+• Detecção de colisões com paredes e mobiliário.
+• Restrição dos ângulos das articulações a intervalos ﬁsicamente plausíveis.
+• Possibilidade de deslocar outros objectos da cena.
+• Manipulação das articulações através do rato.
+
+3.3. Ferramentas de visualização e diagnóstico
+• Visualização dos eixos dos sistemas de coordenadas locais das diferentes articulações.
+• Visualização das normais às superfícies.
+• Representação visual das fontes luminosas e das direcções de iluminação.
+• Modo wireframe em que é possível ver apenas os contornos dos polígonos que
+constituem os objectos
+• Visualização da estrutura hierárquica dos objectos.
+• Alteração interactiva dos parâmetros dos materiais e da iluminação.
+
+3.4. Funcionalidades adicionais
+• Possibilidade de guardar e recuperar a conﬁguração da cena.
+• Várias posições de câmara predeﬁnidas.
+• Interface gráﬁca para manipulação dos objectos.
+• Outros mecanismos ou objectos articulados, desde que contribuam para demonstrar
+conceitos de Computação Gráﬁca.
+A implementação de funcionalidades opcionais não substitui o cumprimento dos requisitos
+obrigatórios.
+
+4. Regras de desenvolvimento
+O projecto deverá ser desenvolvido em Python, utilizando OpenGL.
+Restrições:
+• Não é permitida a utilização de motores gráﬁcos completos, como Unity, Unreal Engine
+ou Godot.
+• A cadeira e o candeeiro deverão ser construídos programaticamente a partir de
+primitivas geométricas.
+• Não é permitida a importação de modelos completos ou de partes pré-modeladas da
+cadeira e do candeeiro.
+• Os restantes elementos de mobiliário poderão ser importados de ﬁcheiros externos (e.g.
+OBJ ou outros).
+• A utilização de código gerado por ferramentas de IA é permitida.
+• Os alunos são responsáveis pela compreensão, funcionamento e manutenção de todo o
+código submetido.
+
+5. Entrega
+A entrega deverá incluir:
+1. Todo o código-fonte da aplicação.
+2. Os ﬁcheiros de modelos, materiais, texturas e outros recursos necessários.
+3. Um ﬁcheiro README.md contendo:
+• Instruções de instalação e execução.
+• Dependências e versões utilizadas.
+• Pipeline OpenGL escolhido.
+• Descrição dos comandos interactivos.
+• Descrição sucinta da organização do código.
+• Identiﬁcação dos requisitos opcionais implementados.
+4. Um pequeno vídeo demonstrativo, com duração máxima de 3 minutos, mostrando as
+principais funcionalidades.
+A aplicação deverá poder ser executada a partir do código-fonte, seguindo as instruções
+fornecidas.
+
+6. Avaliação
+A avaliação terá duas componentes: a aplicação desenvolvida e uma defesa prática
+individual.
+A utilização de Inteligência Artiﬁcial durante o desenvolvimento é expressamente permitida
+e aconselhada. O critério central de avaliação será a compreensão do funcionamento da
+aplicação e a capacidade de localizar, explicar e modiﬁcar o respectivo código.
+
+Critérios de avaliação
+• Compreensão do código e dos conceitos gráﬁcos - 35%
+• Capacidade de efectuar modiﬁcações em tempo real - 35%
+
+• Cumprimento dos requisitos e funcionamento da aplicação - 20%
+• Organização, legibilidade e documentação - 10%
+NOTA: As funcionalidades opcionais poderão contribuir para valorizar a componente de
+implementação, mas não compensam uma compreensão insuﬁciente dos mecanismos gráﬁcos
+utilizados.
+
+Defesa prática individual
+Todos os trabalhos serão discutidos individualmente, mesmo que feitos em grupo. Durante a
+discussão, cada aluno deverá demonstrar que compreende o código desenvolvido
+Poderá ser-lhe pedido, por exemplo, que:
+• Identiﬁque a função responsável por desenhar um determinado componente.
+• Explique a sequência de transformações aplicada a um objecto.
+• Modiﬁque o eixo ou o centro de uma rotação.
+• Altere uma dependência hierárquica.
+• Modiﬁque as propriedades de um material.
+• Altere a posição, direcção ou propriedades de uma fonte luminosa.
+• Explique o funcionamento da câmara e das matrizes de transformação.
+• Localize e corrija um comportamento incorrecto.
+• No pipeline moderno, explique a utilização dos shaders, atributos, uniforms, VAOs e
+VBOs.
+O aluno deverá poder realizar pequenas modiﬁcações ao código e demonstrar o respectivo
+efeito na aplicação.
+A discussão será realizada individualmente e sem assistência de ferramentas de IA durante a
+última semana de aulas
+No caso dos alunos optarem pelo trabalho em grupo, a classiﬁcação individual poderá
+diferir entre os elementos do mesmo grupo, em função do desempenho demonstrado na
+defesa.
+
+7. Considerações ﬁnais
+O projecto não pretende avaliar a capacidade de produzir uma cena graﬁcamente soﬁsticada
+ou fotorealista. Privilegia-se a correcta aplicação dos conceitos fundamentais de Computação
+Gráﬁca, nomeadamente a construção de geometria, a utilização de transformações
+geométricas e hierárquicas, a deﬁnição de materiais e iluminação, e a interacção com
+objectos tridimensionais.
+
+
